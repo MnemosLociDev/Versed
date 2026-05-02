@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Verses || Global Comparison & Voting</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --brand: #f43f5e;
+                --brand-hover: #e11d48;
+                --surface-900: #0a0a0a;
+                --surface-800: #141414;
+                --surface-700: #1f1f1f;
+                --glass-bg: rgba(20, 20, 20, 0.6);
+                --glass-border: rgba(255, 255, 255, 0.1);
+                --text-base: #f3f4f6;
+                --text-muted: #94a3b8;
+            }
+
+            .light-mode {
+                --surface-900: #ffffff;
+                --surface-800: #f8fafc;
+                --surface-700: #f1f5f9;
+                --glass-bg: rgba(255, 255, 255, 0.6);
+                --glass-border: rgba(0, 0, 0, 0.1);
+                --text-base: #0f172a;
+                --text-muted: #64748b;
+            }
+
+            body {
+                background-color: var(--surface-900);
+                background-image:
+                    radial-gradient(
+                        at 0% 0%,
+                        rgba(244, 63, 94, 0.05) 0px,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        at 100% 0%,
+                        rgba(59, 130, 246, 0.05) 0px,
+                        transparent 50%
+                    );
+                color: var(--text-base);
+                font-family: "DM Sans", sans-serif;
+                transition:
+                    background-color 0.4s ease,
+                    color 0.4s ease,
+                    border-color 0.4s ease;
+                min-height: 100vh;
+            }
+
+            * {
+                transition:
+                    background-color 0.3s ease,
+                    border-color 0.3s ease,
+                    color 0.3s ease;
+            }
+
+            .font-heading {
+                font-family: "Space Grotesk", sans-serif;
+            }
+            .text-brand {
+                color: var(--brand);
+            }
+            .bg-brand {
+                background-color: var(--brand);
+            }
+            .border-brand {
+                border-color: var(--brand);
+            }
+
+            .verse-card {
+                background-color: var(--surface-800);
+                border-color: var(--surface-700);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .verse-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(244, 63, 94, 0.3);
+                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
+            }
+
+            .light-mode .verse-card:hover {
+                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+            }
+
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+
+            .overlay {
+                backdrop-filter: blur(24px);
+                background-color: rgba(10, 10, 10, 0.85);
+            }
+
+            .light-mode .overlay {
+                background-color: rgba(255, 255, 255, 0.85);
+            }
+
+            .glass-morphism {
+                backdrop-filter: blur(12px) saturate(180%);
+                background-color: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .animate-slide-up {
+                animation: slideUp 0.5s ease-out forwards;
+            }
+
+            .liquid-sidebar {
+                position: fixed;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%) translateX(-80%);
+                height: auto;
+                padding: 1rem;
+                border-radius: 0 2rem 2rem 0;
+                z-index: 1000;
+                transition: transform 0.4s
+                    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .liquid-sidebar:hover {
+                transform: translateY(-50%) translateX(0);
+            }
+
+            .sidebar-toggle-hint {
+                position: absolute;
+                right: -30px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 30px;
+                height: 60px;
+                background: var(--brand);
+                border-radius: 0 10px 10px 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .glass-card {
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+
+            .horizontal-scroll {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 2rem;
+                padding-bottom: 2rem;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+
+            .horizontal-scroll::-webkit-scrollbar {
+                display: none;
+            }
+
+            .horizontal-scroll > * {
+                scroll-snap-align: start;
+                flex: 0 0 auto;
+                width: 400px;
+            }
+
+            @media (max-width: 640px) {
+                .horizontal-scroll > * {
+                    width: 85vw;
+                }
+            }
+        </style>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ["DM Sans", "sans-serif"],
+                            heading: ["Space Grotesk", "sans-serif"],
+                        },
+                        colors: {
+                            brand: "#f43f5e",
+                            surface: {
+                                600: "var(--surface-700)" /* Mapping for consistency */,
+                                700: "var(--surface-700)",
+                                800: "var(--surface-800)",
+                                900: "var(--surface-900)",
+                            },
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body
+        class="overflow-x-hidden bg-surface-900 text-gray-100 selection:bg-brand selection:text-white transition-colors duration-500"
+    >
+        <div id="sidebar-container"></div>
+        <div id="main-container"></div>
+        <div
+            id="modal-container"
+            class="fixed inset-0 z-[100] flex items-center justify-center p-6 hidden overlay"
+        ></div>
+        <script type="module" src="src/main.js"></script>
+    </body>
+</html>
